@@ -152,7 +152,7 @@ impl Store {
                     || p.meta.title.to_lowercase() == lower
                     || p.meta.aliases.iter().any(|a| a.to_lowercase() == lower)
             }),
-            // 2. Contains: "atlas" finds "Atlas migration".
+            // 2. Contains: "starlight" finds "Starlight migration".
             Box::new(|p: &Project| {
                 (!slug.is_empty() && p.slug().contains(&slug))
                     || p.meta.title.to_lowercase().contains(&lower)
@@ -161,7 +161,7 @@ impl Store {
                         .iter()
                         .any(|a| a.to_lowercase().contains(&lower))
             }),
-            // 3. Shared words, open projects only: "the mund atlas thing" finds atlas.
+            // 3. Shared words, open projects only: "the mund starlight thing" finds starlight.
             Box::new(|p: &Project| {
                 p.meta.status.is_open() && {
                     let mine = project_tokens(p);
@@ -320,7 +320,7 @@ pub struct NewProject {
     pub force: bool,
 }
 
-/// Meaningful words in a string, as slug tokens ("The Atlas project" → ["atlas"]).
+/// Meaningful words in a string, as slug tokens ("The Starlight project" → ["starlight"]).
 fn tokens(s: &str) -> Vec<String> {
     project::slugify(s)
         .split('-')

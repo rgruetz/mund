@@ -7,7 +7,7 @@ Everything mund stores is plain text that can be read and edited without mund.
 ```text
 mund/                 the data folder (~/mund by default)
   projects/
-    0007-atlas-migration/
+    0007-starlight-migration/
       project.md      frontmatter + sections (below)
       log.md          append-only history, newest last
       notes/          dated notes: 2026-12-10-kickoff-with-travis.md
@@ -23,18 +23,18 @@ mund/                 the data folder (~/mund by default)
 ```markdown
 ---
 id: 7
-title: Atlas migration
+title: Starlight migration
 status: active
 blocked_on: legal sign-off   # only while status is blocked
 tags:
 - work
 aliases:
-- atlas
+- starlight
 created: 2026-11-02
 updated: 2026-12-10T15:42:07-06:00
 ---
 
-# Atlas migration
+# Starlight migration
 
 ## Summary
 
@@ -70,7 +70,7 @@ Rules:
 ## log.md
 
 ```markdown
-# Log: Atlas migration
+# Log: Starlight migration
 
 ## 2026-12-10 15:42 · proposal
 Talked with Travis: he recommends self-hosting the publication.

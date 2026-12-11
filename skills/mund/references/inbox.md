@@ -4,7 +4,7 @@ The inbox is where the user dumps anything: meeting notes, screenshots, PDFs, do
 
 ## Steps
 
-1. **Route the easy ones.** `mund inbox route` moves everything in subfolders named after a project (`inbox/atlas/`, `inbox/7/`) into that project and prints where each file landed. You still need to read those files and do step 4 for them.
+1. **Route the easy ones.** `mund inbox route` moves everything in subfolders named after a project (`inbox/starlight/`, `inbox/7/`) into that project and prints where each file landed. You still need to read those files and do step 4 for them.
 2. **Look at what's left.** `mund inbox` lists each item with its type, size, age and, for text files, a preview. Open anything the preview doesn't settle: read text, and view images and PDFs if you can. If you can't read a file type, work from its name, its folder and its timing.
 3. **Decide where each item goes.** Compare it against the open projects (`mund list`, then `mund show` for likely candidates: titles, aliases, summaries, recent log).
    - **Clear match**: `mund attach <project> <item>`. Don't ask.

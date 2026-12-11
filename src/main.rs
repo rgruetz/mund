@@ -284,7 +284,7 @@ enum NextAction {
 
 #[derive(Subcommand)]
 enum InboxAction {
-    /// Move items in project-named subfolders (inbox/atlas/, inbox/7/) into those projects
+    /// Move items in project-named subfolders (inbox/starlight/, inbox/7/) into those projects
     Route,
 
     /// Move items to the trash folder (nothing is deleted)
