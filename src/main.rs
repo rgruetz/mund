@@ -37,11 +37,13 @@ struct Cli {
 enum Command {
     /// Set up config, data folders and agent skills (safe to re-run)
     Init {
-        /// Data root (default ~/mund). Put it in a synced folder to back it up.
+        /// Where to keep your data: mund creates a `mund` folder inside it
+        /// (default ~/mund). A folder already named `mund` is used as is.
+        /// Put it in a synced folder to back it up.
         #[arg(long)]
         root: Option<String>,
 
-        /// Inbox folder (default <root>/inbox)
+        /// Inbox folder (default: `inbox` inside the data folder)
         #[arg(long)]
         inbox: Option<String>,
 

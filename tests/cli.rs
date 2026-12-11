@@ -13,7 +13,7 @@ use tempfile::TempDir;
 /// The fixed "now" for tests, in UTC.
 const NOW: &str = "2026-12-10T15:42:00Z";
 
-/// A sandbox: temp home + data root, with `mund init` already run.
+/// A sandbox: temp home + data folder, with `mund init` already run.
 struct Sandbox {
     // Held so the temp folder lives as long as the sandbox; deleted on drop.
     _dir: TempDir,
@@ -25,20 +25,18 @@ impl Sandbox {
     fn new() -> Sandbox {
         let dir = tempfile::tempdir().unwrap();
         let home = dir.path().join("home");
-        let data = dir.path().join("data");
         fs::create_dir_all(&home).unwrap();
+
+        // `init --root <dir>` keeps the data in `<dir>/mund`.
+        let root = dir.path().to_str().unwrap().to_string();
+        let data = dir.path().join("mund");
 
         let sandbox = Sandbox {
             _dir: dir,
             home,
             data,
         };
-        sandbox.ok(&[
-            "init",
-            "--root",
-            sandbox.data.to_str().unwrap(),
-            "--no-skills",
-        ]);
+        sandbox.ok(&["init", "--root", &root, "--no-skills"]);
         sandbox
     }
 
@@ -122,6 +120,33 @@ fn init_defaults_to_home_mund_and_is_rerunnable() {
     // The skill was installed with the binary's version stamped in.
     let skill = fs::read_to_string(home.join(".claude/skills/mund/SKILL.md")).unwrap();
     assert!(skill.contains(&format!("version: \"{}\"", env!("CARGO_PKG_VERSION"))));
+}
+
+#[test]
+fn init_nests_data_in_a_mund_folder() {
+    let sb = Sandbox::new();
+    let synced = sb.home.join("OneDrive");
+
+    // The data goes in a `mund` folder, not straight into the folder given.
+    sb.ok(&["init", "--root", synced.to_str().unwrap(), "--no-skills"]);
+    assert!(synced.join("mund/projects").is_dir());
+    assert!(synced.join("mund/inbox").is_dir());
+    assert!(!synced.join("projects").exists());
+
+    let config = fs::read_to_string(sb.home.join(".config/mund/config.yaml")).unwrap();
+    assert!(config.contains("OneDrive/mund\n"));
+
+    // A folder already named `mund` is used as is, trailing slash or not.
+    let named = sb.home.join("Sync/mund");
+    sb.ok(&[
+        "init",
+        "--root",
+        &format!("{}/", named.display()),
+        "--no-skills",
+    ]);
+    assert!(named.join("projects").is_dir());
+    assert!(!named.join("mund").exists());
+    assert_eq!(sb.ok(&["path"]).trim(), named.to_str().unwrap());
 }
 
 #[test]

@@ -5,7 +5,7 @@ Everything mund stores is plain text that can be read and edited without mund.
 ## Layout
 
 ```text
-<root>/
+mund/                 the data folder (~/mund by default)
   projects/
     0007-atlas-migration/
       project.md      frontmatter + sections (below)
@@ -16,7 +16,7 @@ Everything mund stores is plain text that can be read and edited without mund.
   .trash/             discarded inbox items, by date
 ```
 
-`mund path` prints the root; `mund path <project>` prints a project's folder.
+`mund path` prints the data folder; `mund path <project>` prints a project's folder.
 
 ## project.md
 

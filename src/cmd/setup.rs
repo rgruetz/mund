@@ -34,7 +34,7 @@ pub fn init(
     });
 
     if let Some(root) = root {
-        cfg.root = absolute(&root)?;
+        cfg.root = data_folder(&absolute(&root)?);
     }
     if let Some(inbox) = inbox {
         cfg.inbox = Some(absolute(&inbox)?);
@@ -89,6 +89,21 @@ pub fn init(
     }
 
     Ok(ExitCode::SUCCESS)
+}
+
+/// The data folder for `--root`: a `mund` folder inside the one given, so the
+/// data doesn't spill into a synced folder's top level. A folder already named
+/// `mund` is used as is, so `--root ~/OneDrive/mund` doesn't nest twice.
+fn data_folder(root: &str) -> String {
+    // Collecting the components drops a trailing `/` and any `/./`.
+    let path: PathBuf = Path::new(root).components().collect();
+
+    // `file_name` is `None` for `/` or a path ending in `..`; those get nested.
+    if path.file_name().is_some_and(|name| name == "mund") {
+        return path.display().to_string();
+    }
+
+    path.join("mund").display().to_string()
 }
 
 /// Turns a relative path into an absolute one; `~/...` and absolute paths pass through.

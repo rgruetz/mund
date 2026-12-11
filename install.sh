@@ -135,7 +135,7 @@ main() {
     if [ -f "${MUND_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/mund/config.yaml}" ]; then
         "$install_dir/mund" skills install || say "couldn't refresh the agent skill; run 'mund skills install'"
     else
-        say "next: run 'mund init --root <folder>' (a synced folder such as OneDrive works well)"
+        say "next: run 'mund init --root <folder>' to keep your data in <folder>/mund (a synced folder such as OneDrive works well)"
     fi
 }
 

@@ -23,7 +23,7 @@ mund reads `~/.config/mund/config.yaml` (or `$MUND_CONFIG`) and installs skills 
 
 ```sh
 export MUND_CONFIG=$(mktemp -d)/config.yaml
-cargo run -- init --root "$(dirname "$MUND_CONFIG")/data" --no-skills
+cargo run -- init --root "$(dirname "$MUND_CONFIG")" --no-skills       # data in <tmp>/mund
 cargo run -- skills install --dir "$(dirname "$MUND_CONFIG")/skills"   # only when testing the skill
 ```
 
