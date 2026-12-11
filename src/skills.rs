@@ -36,15 +36,6 @@ pub fn skills_root(agent: &str, home: &Path) -> Result<PathBuf> {
     }
 }
 
-/// The agent's global instructions file, for the optional pointer note.
-pub fn instructions_file(agent: &str, home: &Path) -> Result<PathBuf> {
-    match agent {
-        "claude" => Ok(home.join(".claude").join("CLAUDE.md")),
-        "codex" => Ok(home.join(".codex").join("AGENTS.md")),
-        other => bail!("unknown agent '{other}'"),
-    }
-}
-
 /// Agents that look installed, judged by their home folders existing.
 pub fn detect(home: &Path) -> Vec<String> {
     let mut found = Vec::new();
@@ -172,46 +163,4 @@ pub fn guide(topic: Option<&str>) -> Result<String> {
     };
 
     Ok(body)
-}
-
-/// Markers around the optional note in an agent's global instructions file,
-/// so re-running `mund init --agent-note` updates it instead of duplicating it.
-const NOTE_START: &str = "<!-- mund:start -->";
-const NOTE_END: &str = "<!-- mund:end -->";
-
-const NOTE_BODY: &str = "My projects and initiatives are tracked with mund (the `mund` CLI and its skill). \
-Whenever I talk about one of my projects, even just mentioning news, a decision or a blocker, use the mund skill \
-(or run `mund guide`) and keep that project's record current.";
-
-/// Adds (or refreshes) the pointer note in an agent's global instructions file.
-pub fn write_note(path: &Path) -> Result<()> {
-    let existing = fs::read_to_string(path).unwrap_or_default();
-    let block = format!("{NOTE_START}\n{NOTE_BODY}\n{NOTE_END}");
-
-    let updated = match (existing.find(NOTE_START), existing.find(NOTE_END)) {
-        // Replace the old block in place.
-        (Some(start), Some(end)) if end > start => {
-            format!(
-                "{}{block}{}",
-                &existing[..start],
-                &existing[end + NOTE_END.len()..]
-            )
-        }
-
-        // Append, separated from whatever is already there.
-        _ => {
-            let mut text = existing.trim_end().to_string();
-            if !text.is_empty() {
-                text.push_str("\n\n");
-            }
-            format!("{text}{block}\n")
-        }
-    };
-
-    if let Some(dir) = path.parent() {
-        fs::create_dir_all(dir)?;
-    }
-    fs::write(path, updated)?;
-
-    Ok(())
 }

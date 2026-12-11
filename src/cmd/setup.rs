@@ -20,7 +20,6 @@ pub fn init(
     inbox: Option<String>,
     agents: Option<Vec<String>>,
     no_skills: bool,
-    agent_note: bool,
 ) -> Result<ExitCode> {
     let home = config::home()?;
     let existing = config::load_optional()?;
@@ -73,19 +72,6 @@ pub fn init(
             let dest = skills::install(&skills::skills_root(agent, &home)?)?;
             println!("skill:    {} ({agent})", dest.display());
         }
-    }
-
-    if agent_note {
-        for agent in &cfg.agents {
-            let path = skills::instructions_file(agent, &home)?;
-            skills::write_note(&path)?;
-            println!("note:     {} ({agent})", path.display());
-        }
-    } else if first_run && !cfg.agents.is_empty() {
-        println!(
-            "\nTip: `mund init --agent-note` adds a two-line pointer to your agents' global\n\
-             instructions, so they notice project news you mention in passing."
-        );
     }
 
     Ok(ExitCode::SUCCESS)

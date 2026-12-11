@@ -55,11 +55,6 @@ enum Command {
         /// Don't install agent skills
         #[arg(long)]
         no_skills: bool,
-
-        /// Also add a short pointer to mund in each agent's global instructions
-        /// (~/.claude/CLAUDE.md, ~/.codex/AGENTS.md)
-        #[arg(long)]
-        agent_note: bool,
     },
 
     /// Create a project
@@ -339,8 +334,7 @@ fn run(command: Command) -> anyhow::Result<ExitCode> {
             inbox,
             agents,
             no_skills,
-            agent_note,
-        } => setup::init(root, inbox, agents, no_skills, agent_note),
+        } => setup::init(root, inbox, agents, no_skills),
 
         Command::New {
             title,
