@@ -1,7 +1,7 @@
 //! The inbox: a folder where anything can be dumped (notes, images, PDFs, thoughts).
 //!
 //! Loose files get triaged by the agent. A subfolder named after a project
-//! (`inbox/atlas/` or `inbox/7/`) routes to that project without any AI.
+//! (`inbox/starlight/` or `inbox/7/`) routes to that project without any AI.
 
 use anyhow::Result;
 use jiff::ZonedDateTime;
@@ -67,7 +67,7 @@ impl Kind {
 /// One file in the inbox.
 #[derive(Debug, Serialize)]
 pub struct Item {
-    /// Path relative to the inbox, e.g. `atlas/diagram.png`.
+    /// Path relative to the inbox, e.g. `starlight/diagram.png`.
     pub path: String,
     pub kind: Kind,
     pub size: u64,
@@ -247,7 +247,7 @@ pub fn route(store: &Store, now: &ZonedDateTime) -> Result<Vec<Routed>> {
 }
 
 /// Moves files into a project (auto placement) and logs one `attach` entry.
-/// `source` says where they came from, for the log ("inbox/atlas/").
+/// `source` says where they came from, for the log ("inbox/starlight/").
 pub fn attach_all(
     project: &mut Project,
     files: &[PathBuf],

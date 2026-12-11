@@ -209,9 +209,9 @@ fn new_list_show() {
 
     let out = sb.ok(&[
         "new",
-        "Atlas migration",
+        "Starlight migration",
         "--alias",
-        "atlas",
+        "starlight",
         "--tag",
         "work",
         "--status",
@@ -219,10 +219,10 @@ fn new_list_show() {
         "--summary",
         "Move off the legacy CMS.",
     ]);
-    assert!(out.contains("Created #1 Atlas migration (active)"));
+    assert!(out.contains("Created #1 Starlight migration (active)"));
 
-    let project = sb.read("0001-atlas-migration", "project.md");
-    assert!(project.starts_with("---\nid: 1\ntitle: Atlas migration\nstatus: active\n"));
+    let project = sb.read("0001-starlight-migration", "project.md");
+    assert!(project.starts_with("---\nid: 1\ntitle: Starlight migration\nstatus: active\n"));
     assert!(project.contains("## Summary\n\nMove off the legacy CMS.\n"));
     for section in [
         "## Current state",
@@ -233,7 +233,7 @@ fn new_list_show() {
         assert!(project.contains(section), "missing {section}");
     }
 
-    let log = sb.read("0001-atlas-migration", "log.md");
+    let log = sb.read("0001-starlight-migration", "log.md");
     assert!(log.contains("## 2026-12-10 15:42 · created"));
 
     sb.ok(&["new", "Garden shed"]);
@@ -242,9 +242,9 @@ fn new_list_show() {
     assert!(lines[0].starts_with("#1") && lines[0].contains("active"));
     assert!(lines[1].starts_with("#2") && lines[1].contains("exploring"));
 
-    let show = sb.ok(&["show", "atlas"]);
-    assert!(show.starts_with("#1 Atlas migration · active"));
-    assert!(show.contains("aliases: atlas"));
+    let show = sb.ok(&["show", "starlight"]);
+    assert!(show.starts_with("#1 Starlight migration · active"));
+    assert!(show.contains("aliases: starlight"));
     assert!(show.contains("## Open questions\n(empty)"));
 }
 
@@ -252,30 +252,34 @@ fn new_list_show() {
 fn duplicate_titles_need_force() {
     let sb = Sandbox::new();
 
-    sb.ok(&["new", "Atlas"]);
-    assert!(sb.err(&["new", "atlas"]).contains("--force"));
-    sb.ok(&["new", "atlas", "--force"]);
-    assert!(sb.project_dir("0002-atlas").exists());
+    sb.ok(&["new", "Starlight"]);
+    assert!(sb.err(&["new", "starlight"]).contains("--force"));
+    sb.ok(&["new", "starlight", "--force"]);
+    assert!(sb.project_dir("0002-starlight").exists());
 }
 
 #[test]
 fn resolving_projects() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas migration", "--alias", "atlas"]);
-    sb.ok(&["new", "Atlas notes"]);
+    sb.ok(&["new", "Starlight migration", "--alias", "starlight"]);
+    sb.ok(&["new", "Starlight notes"]);
     sb.ok(&["new", "Garden shed"]);
 
     // Numbers, exact aliases and partial titles.
-    assert!(sb.ok(&["path", "#2"]).trim().ends_with("0002-atlas-notes"));
+    assert!(
+        sb.ok(&["path", "#2"])
+            .trim()
+            .ends_with("0002-starlight-notes")
+    );
     assert!(
         sb.ok(&["path", "0003"])
             .trim()
             .ends_with("0003-garden-shed")
     );
     assert!(
-        sb.ok(&["path", "atlas"])
+        sb.ok(&["path", "starlight"])
             .trim()
-            .ends_with("0001-atlas-migration")
+            .ends_with("0001-starlight-migration")
     );
     assert!(
         sb.ok(&["path", "shed"])
@@ -291,9 +295,9 @@ fn resolving_projects() {
     );
 
     // Ambiguous: list the candidates instead of guessing.
-    let stderr = sb.err(&["path", "atl"]);
+    let stderr = sb.err(&["path", "star"]);
     assert!(stderr.contains("more than one project"));
-    assert!(stderr.contains("#1 Atlas migration") && stderr.contains("#2 Atlas notes"));
+    assert!(stderr.contains("#1 Starlight migration") && stderr.contains("#2 Starlight notes"));
 
     // Unknown: show what's open.
     let stderr = sb.err(&["path", "zebra"]);
@@ -302,9 +306,9 @@ fn resolving_projects() {
     // An ambiguity is settled when only one candidate is still open.
     sb.ok(&["status", "2", "done", "-m", "merged into #1"]);
     assert!(
-        sb.ok(&["path", "atl"])
+        sb.ok(&["path", "star"])
             .trim()
-            .ends_with("0001-atlas-migration")
+            .ends_with("0001-starlight-migration")
     );
 }
 
@@ -350,72 +354,75 @@ fn status_changes() {
 #[test]
 fn log_kinds_and_stdin() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas"]);
+    sb.ok(&["new", "Starlight"]);
 
     sb.ok(&[
         "log",
-        "atlas",
+        "starlight",
         "--kind",
         "decision",
         "Self-host. Managed ruled out on cost.",
     ]);
-    sb.mund(&["log", "atlas", "--kind", "proposal", "--stdin"])
+    sb.mund(&["log", "starlight", "--kind", "proposal", "--stdin"])
         .write_stdin("Travis suggests a CDN.\n\nSecond paragraph.")
         .assert()
         .success();
 
     assert!(
-        sb.err(&["log", "atlas", "--kind", "vibes", "x"])
+        sb.err(&["log", "starlight", "--kind", "vibes", "x"])
             .contains("unknown log kind")
     );
-    assert!(sb.err(&["log", "atlas"]).contains("--stdin"));
+    assert!(sb.err(&["log", "starlight"]).contains("--stdin"));
 
-    let log = sb.read("0001-atlas", "log.md");
+    let log = sb.read("0001-starlight", "log.md");
     assert!(log.contains("## 2026-12-10 15:42 · decision\nSelf-host."));
     assert!(log.contains("· proposal\nTravis suggests a CDN.\n\nSecond paragraph.\n"));
 
-    let show = sb.ok(&["show", "atlas"]);
+    let show = sb.ok(&["show", "starlight"]);
     assert!(show.contains("## Recent decisions\n- 2026-12-10 15:42: Self-host."));
 }
 
 #[test]
 fn next_steps() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas"]);
+    sb.ok(&["new", "Starlight"]);
 
     sb.ok(&[
         "next",
-        "atlas",
+        "starlight",
         "add",
         "Compare hosting",
         "Ask Dana about DNS",
         "Draft cutover plan",
     ]);
-    assert!(sb.ok(&["next", "atlas"]).contains("2. Ask Dana about DNS"));
+    assert!(
+        sb.ok(&["next", "starlight"])
+            .contains("2. Ask Dana about DNS")
+    );
 
     // Complete by number, then by text.
-    sb.ok(&["next", "atlas", "done", "2", "-m", "TTL is 5 min"]);
-    sb.ok(&["next", "atlas", "done", "cutover"]);
+    sb.ok(&["next", "starlight", "done", "2", "-m", "TTL is 5 min"]);
+    sb.ok(&["next", "starlight", "done", "cutover"]);
 
-    let project = sb.read("0001-atlas", "project.md");
+    let project = sb.read("0001-starlight", "project.md");
     assert!(project.contains("- [ ] Compare hosting"));
     assert!(!project.contains("Dana") && !project.contains("cutover"));
 
-    let log = sb.read("0001-atlas", "log.md");
+    let log = sb.read("0001-starlight", "log.md");
     assert!(log.contains("· progress\nDone: Ask Dana about DNS\n\nTTL is 5 min"));
 
     assert!(
-        sb.err(&["next", "atlas", "done", "9"])
+        sb.err(&["next", "starlight", "done", "9"])
             .contains("no step 9")
     );
     assert!(
-        sb.err(&["next", "atlas", "done", "zzz"])
+        sb.err(&["next", "starlight", "done", "zzz"])
             .contains("no open step")
     );
 
-    sb.ok(&["next", "atlas", "add", "Compare costs"]);
+    sb.ok(&["next", "starlight", "add", "Compare costs"]);
     assert!(
-        sb.err(&["next", "atlas", "done", "compare"])
+        sb.err(&["next", "starlight", "done", "compare"])
             .contains("several steps")
     );
 
@@ -426,16 +433,16 @@ fn next_steps() {
 #[test]
 fn checkpoint_replaces_only_current_state() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas", "--summary", "Keep me."]);
-    sb.ok(&["next", "atlas", "add", "Keep me too"]);
+    sb.ok(&["new", "Starlight", "--summary", "Keep me."]);
+    sb.ok(&["next", "starlight", "add", "Keep me too"]);
 
-    sb.mund(&["checkpoint", "atlas", "--stdin"])
+    sb.mund(&["checkpoint", "starlight", "--stdin"])
         .write_stdin("First state.")
         .assert()
         .success();
-    sb.ok(&["checkpoint", "atlas", "Second state.\n\nWith detail."]);
+    sb.ok(&["checkpoint", "starlight", "Second state.\n\nWith detail."]);
 
-    let project = sb.read("0001-atlas", "project.md");
+    let project = sb.read("0001-starlight", "project.md");
     assert!(
         project.contains("## Current state\n\nSecond state.\n\nWith detail.\n\n## Open questions")
     );
@@ -443,7 +450,7 @@ fn checkpoint_replaces_only_current_state() {
     assert!(project.contains("Keep me.") && project.contains("- [ ] Keep me too"));
 
     // Every checkpoint stays in the log.
-    let log = sb.read("0001-atlas", "log.md");
+    let log = sb.read("0001-starlight", "log.md");
     assert!(
         log.contains("· checkpoint\nFirst state.") && log.contains("· checkpoint\nSecond state.")
     );
@@ -452,10 +459,10 @@ fn checkpoint_replaces_only_current_state() {
 #[test]
 fn hand_edits_survive_cli_writes() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas"]);
+    sb.ok(&["new", "Starlight"]);
 
     // A person adds a frontmatter key and some prose.
-    let path = sb.project_dir("0001-atlas").join("project.md");
+    let path = sb.project_dir("0001-starlight").join("project.md");
     let text = fs::read_to_string(&path).unwrap();
     let text = text.replacen("status: exploring\n", "status: Active\ncolor: blue\n", 1);
     let text = text.replacen(
@@ -465,9 +472,9 @@ fn hand_edits_survive_cli_writes() {
     );
     fs::write(&path, text).unwrap();
 
-    sb.ok(&["status", "atlas", "paused"]);
+    sb.ok(&["status", "starlight", "paused"]);
 
-    let project = sb.read("0001-atlas", "project.md");
+    let project = sb.read("0001-starlight", "project.md");
     assert!(project.contains("color: blue"));
     assert!(project.contains("status: paused"));
     assert!(project.contains("- Is DNS ready?"));
@@ -476,11 +483,11 @@ fn hand_edits_survive_cli_writes() {
 #[test]
 fn notes_attachments_and_links() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas"]);
+    sb.ok(&["new", "Starlight"]);
 
     sb.mund(&[
         "note",
-        "atlas",
+        "starlight",
         "--title",
         "Kickoff with Travis",
         "--stdin",
@@ -490,7 +497,7 @@ fn notes_attachments_and_links() {
     .write_stdin("Agreed on a January cutover.")
     .assert()
     .success();
-    let note = sb.read("0001-atlas", "notes/2026-12-10-kickoff-with-travis.md");
+    let note = sb.read("0001-starlight", "notes/2026-12-10-kickoff-with-travis.md");
     assert_eq!(
         note,
         "# Kickoff with Travis\n\nAgreed on a January cutover.\n"
@@ -499,14 +506,14 @@ fn notes_attachments_and_links() {
     // Attach by inbox-relative name; text goes to notes/, the rest to resources/.
     fs::write(sb.inbox().join("Vendor Call.md"), "Quote: $200/mo").unwrap();
     fs::write(sb.inbox().join("diagram.png"), "png").unwrap();
-    sb.ok(&["attach", "atlas", "Vendor Call.md", "diagram.png"]);
+    sb.ok(&["attach", "starlight", "Vendor Call.md", "diagram.png"]);
     assert!(
-        sb.project_dir("0001-atlas")
+        sb.project_dir("0001-starlight")
             .join("notes/2026-12-10-vendor-call.md")
             .exists()
     );
     assert!(
-        sb.project_dir("0001-atlas")
+        sb.project_dir("0001-starlight")
             .join("resources/diagram.png")
             .exists()
     );
@@ -514,9 +521,9 @@ fn notes_attachments_and_links() {
 
     // Name collisions get a numeric suffix rather than overwriting.
     fs::write(sb.inbox().join("diagram.png"), "png v2").unwrap();
-    sb.ok(&["attach", "atlas", "diagram.png"]);
+    sb.ok(&["attach", "starlight", "diagram.png"]);
     assert!(
-        sb.project_dir("0001-atlas")
+        sb.project_dir("0001-starlight")
             .join("resources/diagram-2.png")
             .exists()
     );
@@ -524,24 +531,24 @@ fn notes_attachments_and_links() {
     // Nothing moves if any path is missing.
     fs::write(sb.inbox().join("keep.pdf"), "pdf").unwrap();
     assert!(
-        sb.err(&["attach", "atlas", "keep.pdf", "missing.pdf"])
+        sb.err(&["attach", "starlight", "keep.pdf", "missing.pdf"])
             .contains("not found")
     );
     assert!(sb.inbox().join("keep.pdf").exists());
 
     sb.ok(&[
         "link",
-        "atlas",
+        "starlight",
         "https://example.com/doc",
         "--title",
         "Design doc",
         "-m",
         "v2",
     ]);
-    let project = sb.read("0001-atlas", "project.md");
+    let project = sb.read("0001-starlight", "project.md");
     assert!(project.contains("## Resources\n\n- [Design doc](https://example.com/doc): v2\n"));
 
-    let show = sb.ok(&["show", "atlas"]);
+    let show = sb.ok(&["show", "starlight"]);
     assert!(show.contains("- resources/diagram-2.png (6 B)"));
     assert!(show.contains("- notes/2026-12-10-kickoff-with-travis.md"));
 }
@@ -549,38 +556,42 @@ fn notes_attachments_and_links() {
 #[test]
 fn inbox_listing_routing_and_discard() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas migration", "--alias", "atlas"]);
+    sb.ok(&["new", "Starlight migration", "--alias", "starlight"]);
     assert!(sb.ok(&["inbox"]).contains("Inbox is empty"));
 
     let inbox = sb.inbox();
-    fs::create_dir_all(inbox.join("atlas/sub")).unwrap();
+    fs::create_dir_all(inbox.join("starlight/sub")).unwrap();
     fs::create_dir_all(inbox.join("house-reno")).unwrap();
-    fs::write(inbox.join("atlas/vendor.md"), "Vendor can host for $200/mo").unwrap();
-    fs::write(inbox.join("atlas/sub/shot.png"), "png").unwrap();
-    fs::write(inbox.join("atlas/.DS_Store"), "junk").unwrap();
+    fs::write(
+        inbox.join("starlight/vendor.md"),
+        "Vendor can host for $200/mo",
+    )
+    .unwrap();
+    fs::write(inbox.join("starlight/sub/shot.png"), "png").unwrap();
+    fs::write(inbox.join("starlight/.DS_Store"), "junk").unwrap();
     fs::write(inbox.join("house-reno/quote.txt"), "Kitchen quote").unwrap();
     sb.ok(&["capture", "Ask Travis about the CDN budget"]);
 
     let listing = sb.ok(&["inbox"]);
     assert!(listing.contains("2026-12-10-1542-ask-travis-about-the-cdn-budget.md  (text"));
     assert!(listing.contains("\"Ask Travis about the CDN budget\""));
-    assert!(listing.contains("atlas/ → #1 Atlas migration"));
+    assert!(listing.contains("starlight/ → #1 Starlight migration"));
     assert!(listing.contains("house-reno/ (no project by this name"));
 
     let routed = sb.ok(&["inbox", "route"]);
-    assert!(routed.contains("#1 Atlas migration ← 2 item(s)"));
+    assert!(routed.contains("#1 Starlight migration ← 2 item(s)"));
     assert!(
-        !inbox.join("atlas").exists(),
+        !inbox.join("starlight").exists(),
         "routed folder should be removed"
     );
     assert!(
-        sb.project_dir("0001-atlas-migration")
+        sb.project_dir("0001-starlight-migration")
             .join("resources/shot.png")
             .exists()
     );
     assert!(
-        sb.read("0001-atlas-migration", "log.md")
-            .contains("Filed from inbox/atlas/:")
+        sb.read("0001-starlight-migration", "log.md")
+            .contains("Filed from inbox/starlight/:")
     );
 
     // Discard moves to .trash, and only for inbox items.
@@ -629,7 +640,7 @@ fn new_project_from_inbox_items() {
 #[test]
 fn last_touched_is_relative_to_now() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas"]);
+    sb.ok(&["new", "Starlight"]);
 
     let later = sb
         .mund(&["list"])
@@ -662,12 +673,12 @@ fn rename_moves_folder_and_headings() {
 #[test]
 fn doctor_finds_problems() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas"]);
+    sb.ok(&["new", "Starlight"]);
     sb.ok(&["doctor"]);
 
     // Copy a project so two folders claim id 1, and leave a sync-conflict file.
-    let src = sb.project_dir("0001-atlas");
-    let copy = sb.project_dir("0001-atlas-copy");
+    let src = sb.project_dir("0001-starlight");
+    let copy = sb.project_dir("0001-starlight-copy");
     fs::create_dir_all(&copy).unwrap();
     fs::copy(src.join("project.md"), copy.join("project.md")).unwrap();
     fs::write(src.join("log.sync-conflict-20261210-ABC.md"), "x").unwrap();
@@ -684,11 +695,11 @@ fn doctor_finds_problems() {
 #[test]
 fn json_output_parses() {
     let sb = Sandbox::new();
-    sb.ok(&["new", "Atlas", "--status", "active"]);
-    sb.ok(&["log", "atlas", "--kind", "decision", "Go."]);
+    sb.ok(&["new", "Starlight", "--status", "active"]);
+    sb.ok(&["log", "starlight", "--kind", "decision", "Go."]);
 
     let list: serde_json::Value = serde_json::from_str(&sb.ok(&["list", "--json"])).unwrap();
-    assert_eq!(list[0]["title"], "Atlas");
+    assert_eq!(list[0]["title"], "Starlight");
     assert_eq!(list[0]["status"], "active");
 
     let show: serde_json::Value = serde_json::from_str(&sb.ok(&["show", "1", "--json"])).unwrap();

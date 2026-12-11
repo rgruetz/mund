@@ -1,4 +1,4 @@
-//! One project on disk: a folder like `0007-atlas-migration/` holding
+//! One project on disk: a folder like `0007-starlight-migration/` holding
 //! `project.md` (frontmatter + sections), `log.md`, `notes/` and `resources/`.
 
 use anyhow::{Context, Result, anyhow, bail};
@@ -122,7 +122,7 @@ pub struct Meta {
     #[serde(default)]
     pub tags: Vec<String>,
 
-    /// Other names the project goes by ("atlas" for "Atlas migration").
+    /// Other names the project goes by ("starlight" for "Starlight migration").
     #[serde(default)]
     pub aliases: Vec<String>,
 
@@ -205,7 +205,7 @@ impl Project {
         )
     }
 
-    /// The folder name, e.g. `0007-atlas-migration`.
+    /// The folder name, e.g. `0007-starlight-migration`.
     pub fn dir_name(&self) -> String {
         self.dir
             .file_name()
@@ -213,7 +213,7 @@ impl Project {
             .unwrap_or_default()
     }
 
-    /// The folder name without the number, e.g. `atlas-migration`.
+    /// The folder name without the number, e.g. `starlight-migration`.
     pub fn slug(&self) -> String {
         let name = self.dir_name();
         match parse_dir_name(&name) {
@@ -222,7 +222,7 @@ impl Project {
         }
     }
 
-    /// `#7 Atlas migration`: how projects are named in CLI output.
+    /// `#7 Starlight migration`: how projects are named in CLI output.
     pub fn label(&self) -> String {
         format!("#{} {}", self.meta.id, self.meta.title)
     }
@@ -322,7 +322,7 @@ pub fn template(title: &str, summary: Option<&str>) -> String {
     format!("{}\n", body.trim_end())
 }
 
-/// `"Atlas: Phase 2!"` becomes `"atlas-phase-2"`. Capped at 48 characters.
+/// `"Starlight: Phase 2!"` becomes `"starlight-phase-2"`. Capped at 48 characters.
 pub fn slugify(s: &str) -> String {
     let mut slug = String::new();
 
@@ -348,7 +348,7 @@ pub fn slugify(s: &str) -> String {
     slug
 }
 
-/// Splits `0007-atlas-migration` into `(7, "atlas-migration")`.
+/// Splits `0007-starlight-migration` into `(7, "starlight-migration")`.
 pub fn parse_dir_name(name: &str) -> Option<(u32, &str)> {
     let (number, slug) = name.split_once('-')?;
 
@@ -422,7 +422,7 @@ mod tests {
 
     #[test]
     fn slugs() {
-        assert_eq!(slugify("Atlas: Phase 2!"), "atlas-phase-2");
+        assert_eq!(slugify("Starlight: Phase 2!"), "starlight-phase-2");
         assert_eq!(slugify("  --hi--  "), "hi");
         assert_eq!(slugify("Café déjà vu"), "café-déjà-vu");
         assert!(slugify(&"word ".repeat(30)).len() <= 48);
@@ -430,7 +430,7 @@ mod tests {
 
     #[test]
     fn dir_names() {
-        assert_eq!(parse_dir_name("0007-atlas"), Some((7, "atlas")));
+        assert_eq!(parse_dir_name("0007-starlight"), Some((7, "starlight")));
         assert_eq!(parse_dir_name("notes-x"), None);
         assert_eq!(parse_dir_name("0007"), None);
     }
@@ -460,8 +460,7 @@ mod tests {
 
     #[test]
     fn frontmatter_round_trip_keeps_unknown_keys() {
-        let yaml =
-            "id: 7\ntitle: Atlas\nstatus: Active\ntags: [a]\ncolor: blue\nowner:\n  name: Ray\n";
+        let yaml = "id: 7\ntitle: Starlight\nstatus: Active\ntags: [a]\ncolor: blue\nowner:\n  name: Ray\n";
         let meta: Meta = serde_yaml_ng::from_str(yaml).unwrap();
         assert_eq!(meta.status, Status::Active);
 

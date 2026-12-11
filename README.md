@@ -6,15 +6,15 @@ It's named after the [Mundaneum](https://en.wikipedia.org/wiki/Mundaneum), Paul 
 
 You mostly talk to your agent, not to mund:
 
-- "Where am I at with the Atlas project?"
+- "Where am I at with the Starlight project?"
 - "What projects do I have open?"
-- "Log to the Atlas project: Travis thinks we should self-host."
-- "Add these meeting notes to the Atlas project."
+- "Log to the Starlight project: Travis thinks we should self-host."
+- "Add these meeting notes to the Starlight project."
 - "Start tracking a project for the garden club newsletter."
-- "Pick up the Atlas project where I left off." (the agent becomes a thinking partner)
+- "Pick up the Starlight project where I left off." (the agent becomes a thinking partner)
 - "Update the mund project for this." (mid-task, like a coding session)
 - "Triage my mund inbox."
-- "I'm setting the Atlas project down for a while."
+- "I'm setting the Starlight project down for a while."
 
 Saying "mund" always works, and helps when a project shares its name with the context (directory, repository, etc.) you're in.
 
@@ -113,7 +113,7 @@ For an agent that can run shell commands but doesn't support skills, point it at
 ```text
 mund/                 the data folder (~/mund by default)
   projects/
-    0007-atlas-migration/
+    0007-starlight-migration/
       project.md      what it is, where it stands, open questions, next steps, resources
       log.md          append-only history, newest last
       notes/          dated notes: 2026-12-10-kickoff-with-travis.md
@@ -127,17 +127,17 @@ mund/                 the data folder (~/mund by default)
 ```markdown
 ---
 id: 7
-title: Atlas migration
+title: Starlight migration
 status: active
 tags:
 - work
 aliases:
-- atlas
+- starlight
 created: 2026-11-02
 updated: 2026-12-10T15:42:07-06:00
 ---
 
-# Atlas migration
+# Starlight migration
 
 ## Summary
 
@@ -174,7 +174,7 @@ Going with self-hosting. Managed hosting ruled out: cost at our volume.
 
 **IDs:** projects are numbered in creation order (`#7`, folder `0007-…`). You'll usually refer to them by name or alias, and mund resolves it.
 
-**The inbox:** drop anything into it, such as notes, screenshots, PDFs or quick thoughts (`mund capture "..."`). Ask your agent to triage it and each item gets filed into the right project, or proposed as a new one. A subfolder named after a project (`inbox/atlas/` or `inbox/7/`) is filed there automatically.
+**The inbox:** drop anything into it, such as notes, screenshots, PDFs or quick thoughts (`mund capture "..."`). Ask your agent to triage it and each item gets filed into the right project, or proposed as a new one. A subfolder named after a project (`inbox/starlight/` or `inbox/7/`) is filed there automatically.
 
 ## CLI reference
 
