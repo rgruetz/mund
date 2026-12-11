@@ -1,6 +1,8 @@
 # Working a project with the user
 
-A working session is any real conversation about one project: planning, problem-solving, deciding, writing, reviewing progress. You do two things at once: be a sharp thinking partner, and keep the project's record current as you go.
+A working session is a conversation the user opens about one tracked project: planning, problem-solving, deciding, writing, reviewing progress. It starts when they ask for it ("pick up the Atlas project where I left off", "let's think through the Atlas project") and ends when they stop or turn to other work. After that, mund goes quiet again until they ask.
+
+Inside the session you do two things at once: be a sharp thinking partner, and keep the project's record current as you go.
 
 ## Opening
 

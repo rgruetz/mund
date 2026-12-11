@@ -53,7 +53,8 @@ People edit `project.md` and `log.md` by hand, and agents edit the prose section
 - `skills/mund/` is embedded in the binary at compile time (`include_dir`), and `build.rs` triggers a rebuild when it changes. `{{VERSION}}` is replaced with the crate version on install.
 - It must stay **provider-neutral**. It follows the Agent Skills format: frontmatter contains only `name`, `description` and `metadata`. It doesn't name agent-specific tools, and it refers to reference files both by path and by `mund guide <topic>`.
 - Keep the command examples in `SKILL.md` in step with the CLI flags. If you rename a flag, search the skill.
-- The behavior the skill asks for is deliberate: keep the record current without being asked, record faithfully (proposals aren't decisions), keep confirmations to one short line, ask before creating projects or changing status, act as a candid partner. Don't water it down.
+- mund is **on-demand**. The skill acts when the user asks, or inside a working session they opened, and never on its own during other work. Don't make it ambient again: an always-on version (and a pointer in the agents' global instructions) kept checking mund during coding sessions, where every repo looks like "a project".
+- The rest of the behavior is deliberate: record faithfully (proposals aren't decisions), keep confirmations to one short line, ask before creating projects or changing status, act as a candid partner in working sessions. Don't water it down.
 
 ## Scope (v1)
 

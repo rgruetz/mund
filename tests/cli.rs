@@ -188,20 +188,6 @@ fn skills_install_for_codex_and_custom_dir() {
 }
 
 #[test]
-fn agent_note_is_added_once() {
-    let sb = Sandbox::new();
-    fs::create_dir_all(sb.home.join(".claude")).unwrap();
-    fs::write(sb.home.join(".claude/CLAUDE.md"), "# Mine\n").unwrap();
-
-    sb.ok(&["init", "--agents", "claude", "--agent-note", "--no-skills"]);
-    sb.ok(&["init", "--agent-note", "--no-skills"]);
-
-    let text = fs::read_to_string(sb.home.join(".claude/CLAUDE.md")).unwrap();
-    assert!(text.starts_with("# Mine\n"));
-    assert_eq!(text.matches("<!-- mund:start -->").count(), 1);
-}
-
-#[test]
 fn guide_prints_skill_without_frontmatter() {
     let sb = Sandbox::new();
 

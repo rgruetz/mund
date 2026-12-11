@@ -6,14 +6,19 @@ It's named after the [Mundaneum](https://en.wikipedia.org/wiki/Mundaneum), Paul 
 
 You mostly talk to your agent, not to mund:
 
-> "Where am I at with the atlas project?"
-> "What projects do I have open?"
-> "I talked to Travis about atlas today, he thinks we should self-host the publication."
-> "Create a project for the garden club newsletter."
-> "Add these meeting notes to atlas."
-> "Let's work on atlas for a bit." (the agent acts as a thinking partner and keeps the record up to date as you go)
-> "Triage my inbox."
-> "I'm setting atlas down for a while."
+- "Where am I at with the Atlas project?"
+- "What projects do I have open?"
+- "Log to the Atlas project: Travis thinks we should self-host."
+- "Add these meeting notes to the Atlas project."
+- "Start tracking a project for the garden club newsletter."
+- "Pick up the Atlas project where I left off." (the agent becomes a thinking partner)
+- "Update the mund project for this." (mid-task, like a coding session)
+- "Triage my mund inbox."
+- "I'm setting the Atlas project down for a while."
+
+Saying "mund" always works, and helps when a project shares its name with the context (directory, repository, etc.) you're in.
+
+mund works on request. Your agent doesn't check or update it on its own while you're doing other work, so a coding session stays a coding session until you ask.
 
 ## How it works
 
@@ -21,7 +26,7 @@ mund has three parts:
 
 1. **Plain files.** Each project is a folder holding a markdown file with YAML frontmatter, an append-only history log, and its notes and attachments. Everything is readable and editable without mund or AI. There's no database.
 2. **A small CLI (`mund`).** It does the repeatable, structured work: IDs, status changes, history entries, moving files, listing and summarizing. Agents call it, so the format stays consistent and token use stays low.
-3. **An agent skill.** It tells your agent how to use mund. The agent keeps each project's record true to your conversations, and it acts as a candid working partner: it challenges assumptions and pushes for concrete next steps. The skill uses the open [Agent Skills](https://agentskills.io) format, so it works with Claude Code, Codex and other compatible agents.
+3. **An agent skill.** It tells your agent how to use mund. When you ask, the agent records what happened faithfully: decisions, proposals, progress, blockers and next steps. In a working session you start, it acts as a candid partner: it challenges assumptions and pushes for concrete next steps. The skill uses the open [Agent Skills](https://agentskills.io) format, so it works with Claude Code, Codex and other compatible agents.
 
 The skill decides; the CLI writes.
 
@@ -99,7 +104,6 @@ Put the data inside a synced folder (OneDrive, Syncthing, Dropbox) and your proj
 Options:
 
 - `--agents claude,codex` chooses which agents get the skill.
-- `--agent-note` adds a two-line pointer to mund in each agent's global instructions (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`). With it, agents notice project news you mention in passing even when you don't say "mund".
 - After upgrading mund, run `mund skills install` to refresh the skill. `mund skills status` shows what's installed.
 
 For an agent that can run shell commands but doesn't support skills, point it at `mund guide`. It prints the same instructions.
@@ -243,7 +247,7 @@ You can use mund day to day on the machine you develop it on. Some things to kno
   Use `MUND_CONFIG` rather than a fake `HOME`. Cargo and rustup keep their files under `HOME`, so changing it breaks `cargo run`. Keep `--no-skills` on `init`: without it, even a sandboxed `init` installs the dev skill into your real `~/.claude`.
 - **Your agents use the installed skill everywhere,** including in sessions where you're working on mund itself.
   - Changes in `skills/mund/` only reach your agents once you install a build that contains them, either from a dev build or with the next release.
-  - If you track mund itself as a project in mund, talking about it while developing may get recorded there. The skill asks before creating anything.
+  - If you track mund itself as a project in mund, nothing gets recorded there while you develop unless you ask.
 - **Versions don't tell builds apart.** A dev build reports the last release's version until release-please bumps it, so `mund skills status` shows a skill installed from a dev build as "up to date".
 
 ### Releases
