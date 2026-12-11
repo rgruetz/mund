@@ -85,16 +85,16 @@ That puts `mund` in `~/.cargo/bin`. `--locked` builds with the exact dependency 
 ## Set up
 
 ```sh
-mund init --root ~/OneDrive/mund
+mund init --root ~/OneDrive
 ```
 
 This:
 
 - writes the config to `~/.config/mund/config.yaml`;
-- creates `<root>/projects` and `<root>/inbox`;
+- creates a `mund` data folder inside the one you give (`~/OneDrive/mund`), with `projects/` and `inbox/` in it. Without `--root` it's `~/mund`, and a folder already named `mund` is used as is;
 - installs the skill for each agent it finds: Claude Code (`~/.claude/skills/mund`) and Codex or other Agent Skills clients (`~/.agents/skills/mund`).
 
-Put the root inside a synced folder (OneDrive, Syncthing, Dropbox) and your projects are backed up and available on your other machines. Run `mund init` once on each machine.
+Put the data inside a synced folder (OneDrive, Syncthing, Dropbox) and your projects are backed up and available on your other machines. Run `mund init` once on each machine.
 
 Options:
 
@@ -107,7 +107,7 @@ For an agent that can run shell commands but doesn't support skills, point it at
 ## Your data
 
 ```text
-<root>/
+mund/                 the data folder (~/mund by default)
   projects/
     0007-atlas-migration/
       project.md      what it is, where it stands, open questions, next steps, resources
@@ -234,7 +234,7 @@ You can use mund day to day on the machine you develop it on. Some things to kno
 
   ```sh
   export MUND_CONFIG=/tmp/mund-dev/config.yaml
-  cargo run -- init --root /tmp/mund-dev/data --no-skills
+  cargo run -- init --root /tmp/mund-dev --no-skills       # data in /tmp/mund-dev/mund
   cargo run -- new "Try something"
   cargo run -- skills install --dir /tmp/mund-dev/skills   # inspect a skill change without installing it
   unset MUND_CONFIG
