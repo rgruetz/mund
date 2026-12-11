@@ -1,0 +1,28 @@
+[package]
+name = "mund"
+version = "0.1.0"
+edition = "2024"
+description = "Agent-first personal project tracker: plain files, a small CLI, and a skill for your coding agent"
+license = "MIT"
+repository = "https://github.com/rgruetz/mund"
+# 1.88 is the first release with `if let … && let …` chains, which mund uses.
+rust-version = "1.88"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+include_dir = "0.7"
+jiff = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
