@@ -19,12 +19,15 @@ cargo fmt                                   # run before finishing
 
 ## Never touch the real user data
 
-mund reads `$HOME/.config/mund/config.yaml` and installs skills into `$HOME/.claude` and `$HOME/.agents`. When trying the binary by hand, always sandbox it:
+mund reads `~/.config/mund/config.yaml` (or `$MUND_CONFIG`) and installs skills into `~/.claude` and `~/.agents`. The maintainer uses mund on this machine, so an unsandboxed dev build reads and writes their real projects and can overwrite the skill their agents use. When trying the binary by hand, always point it at a throwaway config and keep skills out of the real agent folders:
 
 ```sh
-export HOME=$(mktemp -d)        # or set MUND_CONFIG to a throwaway config
-mund init --root "$HOME/data"
+export MUND_CONFIG=$(mktemp -d)/config.yaml
+cargo run -- init --root "$(dirname "$MUND_CONFIG")/data" --no-skills
+cargo run -- skills install --dir "$(dirname "$MUND_CONFIG")/skills"   # only when testing the skill
 ```
+
+Don't sandbox by changing `HOME`: cargo and rustup keep their files under it, so `cargo` stops working.
 
 The integration tests (`tests/cli.rs`) do this with the `Sandbox` helper. Use it for new tests. `MUND_NOW` (RFC 3339) and `TZ=UTC` pin the clock.
 

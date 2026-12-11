@@ -223,6 +223,29 @@ cargo fmt
 
 Agents working on this repo: see [AGENTS.md](AGENTS.md).
 
+### Developing on a machine where you also use mund
+
+You can use mund day to day on the machine you develop it on. Some things to know:
+
+- **Install mund with the one-line installer, not `cargo install`.** That gives you a single `mund` on your `PATH`, the same build your users get. If you ran `cargo install --path .` earlier, remove that copy with `cargo uninstall mund`. Otherwise whichever of `~/.local/bin` and `~/.cargo/bin` comes first on your `PATH` silently wins.
+- **Tests never see your real setup.** `cargo test` runs every command against a temporary home folder.
+- **Dev builds share your real config and data.** `cargo run -- …` and `target/debug/mund …` read `~/.config/mund/config.yaml`, just like the installed `mund`. They show and change your real projects, which is handy for trying a change on real data. Watch out for `init` and `skills install` from a dev build: they overwrite the skill your agents use. Run `mund skills install` with the installed release to put it back.
+- **To keep a dev build away from your real setup,** point it at a throwaway config:
+
+  ```sh
+  export MUND_CONFIG=/tmp/mund-dev/config.yaml
+  cargo run -- init --root /tmp/mund-dev/data --no-skills
+  cargo run -- new "Try something"
+  cargo run -- skills install --dir /tmp/mund-dev/skills   # inspect a skill change without installing it
+  unset MUND_CONFIG
+  ```
+
+  Use `MUND_CONFIG` rather than a fake `HOME`. Cargo and rustup keep their files under `HOME`, so changing it breaks `cargo run`. Keep `--no-skills` on `init`: without it, even a sandboxed `init` installs the dev skill into your real `~/.claude`.
+- **Your agents use the installed skill everywhere,** including in sessions where you're working on mund itself.
+  - Changes in `skills/mund/` only reach your agents once you install a build that contains them, either from a dev build or with the next release.
+  - If you track mund itself as a project in mund, talking about it while developing may get recorded there. The skill asks before creating anything.
+- **Versions don't tell builds apart.** A dev build reports the last release's version until release-please bumps it, so `mund skills status` shows a skill installed from a dev build as "up to date".
+
 ### Releases
 
 Releases are automated with [release-please](https://github.com/googleapis/release-please) and GitHub Actions, driven by [Conventional Commit](https://www.conventionalcommits.org) messages:
