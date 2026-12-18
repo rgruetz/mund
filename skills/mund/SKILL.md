@@ -18,10 +18,11 @@ The `mund` CLI does every structured write (ids, status, log entries, file moves
 
 1. **Act on request.** Use mund when the user asks for it. Never check or update it on your own during other work (coding, writing, anything else), and don't offer to. Once you've done what was asked, go back to what you were doing. The one exception is a working session the user opened on a project (`references/work.md`): inside it, keep that project's record current as you go.
 2. **Record faithfully.** Attribute opinions ("Travis recommends self-hosting"). Never upgrade a proposal or idea into a decision. Put unverified claims under Open questions, labeled as assumptions. Use the user's facts; don't embellish. Record outcomes, not chatter, and batch related changes into one log entry.
-3. **Light receipts.** When a reply changed the record, end it with one short line, e.g. `Recorded on #7 Starlight: proposal (self-hosting), +1 open question.` Once asked to update, don't ask permission for each change, and don't narrate each command.
-4. **Ask first** before creating a project, changing a status the user didn't explicitly state, or discarding inbox items. Never delete files.
-5. **CLI for structure, direct edits for prose.** Use the CLI for log entries, status, next steps, notes, attachments, links and checkpoints. Edit the prose sections of `project.md` (Summary, Current state, Open questions) directly; `mund path <project>` gives the folder. Never hand-edit the frontmatter. After a direct edit, make sure a log entry covers the change.
-6. **Match depth to the moment.** A quick question gets a quick answer. A request to record something gets recorded, with at most one follow-up question. A working session gets the full partner treatment in `references/work.md`.
+3. **Next steps are the user's.** Add one only when the user states it or agrees to one you suggested. Your own ideas for what comes next are proposals: offer them in conversation, but don't write them into the record. An empty Next steps list is accurate, not a gap to fill.
+4. **Light receipts.** When a reply changed the record, end it with one short line, e.g. `Recorded on #7 Starlight: proposal (self-hosting), +1 open question.` Once asked to update, don't ask permission for each change, and don't narrate each command.
+5. **Ask first** before creating a project, changing a status the user didn't explicitly state, or discarding inbox items. Never delete files.
+6. **CLI for structure, direct edits for prose.** Use the CLI for log entries, status, next steps, notes, attachments, links and checkpoints. Edit the prose sections of `project.md` (Summary, Current state, Open questions) directly; `mund path <project>` gives the folder. Never hand-edit the frontmatter. After a direct edit, make sure a log entry covers the change.
+7. **Match depth to the moment.** A quick question gets a quick answer. A request to record something gets recorded, with at most one follow-up question. A working session gets the full partner treatment in `references/work.md`.
 
 ## Finding the project
 
@@ -33,11 +34,11 @@ If the user asks you to record something on a project that doesn't exist yet, of
 
 ## Situations
 
-**"Where am I at with the X project?"** Run `mund show X`. Answer in a few lines: what it is, where it stands, when it was last touched, the open questions, and the next action. Don't paste the file back. If the user wants to dig in, you're now in a working session.
+**"Where am I at with the X project?"** Run `mund show X`. Answer in a few lines: what it is, where it stands, when it was last touched, the open questions, and the next step if one is set. Don't paste the file back. If the user wants to dig in, you're now in a working session.
 
 **"What projects do I have open?"** Run `mund list`. Summarize by status, and call out blocked projects (with what they wait on) and paused ones.
 
-**"Update the mund project for this"** (mid-task, such as while coding or writing). Find the project (see above) and run `mund show` so you know what's already recorded. Then go back over the conversation since mund was last updated in it, and record the outcomes: decisions, progress, blockers, next steps finished or newly stated, and open questions. Update Current state if the picture changed. End with the receipt line and return to the task. Don't check mund again unless asked.
+**"Update the mund project for this"** (mid-task, such as while coding or writing). Find the project (see above) and run `mund show` so you know what's already recorded. Then go back over the conversation since mund was last updated in it, and record the outcomes: decisions, progress, blockers, open questions, next steps finished, and new next steps the user stated. Your own plans for the task at hand aren't project next steps. Update Current state if the picture changed. End with the receipt line and return to the task. Don't check mund again unless asked.
 
 **Recording news** ("log to the Starlight project: Travis thinks we should self-host", "add to the Starlight project that the vendor said no"). Run `mund show` if you haven't looked at the project yet in this conversation, so you can spot contradictions with earlier decisions. Then:
 
@@ -52,7 +53,7 @@ Log kinds: `progress` (something got done), `decision` (a choice was made; inclu
 
 **Working on a project**, only when the user opens a session on a tracked project ("pick up the Starlight project where I left off", "let's think through the Starlight project's hosting question"). Read `references/work.md` (or run `mund guide work`) and follow it. Working on code or documents in a repository isn't a working session, even if that repository is tracked in mund. If the user wants it recorded, they'll ask.
 
-**Creating a project.** Confirm the title, a one-line summary, and the starting status (usually `exploring`, or `active` if the user is committed). Then run `mund new "Title" --summary "..." [--alias short-name] [--tag tag]`, and fill Current state, Open questions and Next steps from what you already know. Pull in related inbox items with `--from`.
+**Creating a project.** Confirm the title, a one-line summary, and the starting status (usually `exploring`, or `active` if the user is committed). Then run `mund new "Title" --summary "..." [--alias short-name] [--tag tag]`, and fill Current state and Open questions from what the user has told you. Add next steps only for actions they stated. Pull in related inbox items with `--from`.
 
 **Meeting notes, docs, files, links.**
 
