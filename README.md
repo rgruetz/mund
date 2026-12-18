@@ -26,7 +26,7 @@ mund has three parts:
 
 1. **Plain files.** Each project is a folder holding a markdown file with YAML frontmatter, an append-only history log, and its notes and attachments. Everything is readable and editable without mund or AI. There's no database.
 2. **A small CLI (`mund`).** It does the repeatable, structured work: IDs, status changes, history entries, moving files, listing and summarizing. Agents call it, so the format stays consistent and token use stays low.
-3. **An agent skill.** It tells your agent how to use mund. When you ask, the agent records what happened faithfully: decisions, proposals, progress, blockers and next steps. In a working session you start, it acts as a candid partner: it challenges assumptions and pushes for concrete next steps. The skill uses the open [Agent Skills](https://agentskills.io) format, so it works with Claude Code, Codex and other compatible agents.
+3. **An agent skill.** It tells your agent how to use mund. When you ask, the agent records what happened faithfully: decisions, proposals, progress, blockers and next steps. In a working session you start, it acts as a candid partner: it challenges assumptions and helps you make vague next steps concrete, but it only records the next steps you state or agree to. The skill uses the open [Agent Skills](https://agentskills.io) format, so it works with Claude Code, Codex and other compatible agents.
 
 The skill decides; the CLI writes.
 
