@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/rgruetz/mund/compare/v0.2.0...v0.2.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* stop the mund skill guessing next steps ([#8](https://github.com/rgruetz/mund/issues/8)) ([4394b63](https://github.com/rgruetz/mund/commit/4394b639fe072a35cfb62c912782bb6ec4a5f0f1))
+
 ## [0.2.0](https://github.com/rgruetz/mund/compare/v0.1.0...v0.2.0) (2026-12-11)
 
 
